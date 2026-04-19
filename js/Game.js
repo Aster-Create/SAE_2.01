@@ -29,11 +29,14 @@ export class Game {
    * Start a new game.
    * @param {number} id - The game ID.
    */
-  startGame(id) {
+  startGame(id, difficulty, collection) {
     this.#id = id;
-
-    // Todo À commpléter
-
+      //récupère le formulaire et le plateau dans le DOM
+      const setupForm = document.querySelector('.setup-form');
+      const gameArea = document.querySelector('.game-area');
+      // cache le formulaire et affiche le plateau de jeu qui etais caché au départ
+      setupForm.classList.add('hidden');
+      gameArea.classList.remove('hidden');
   }
 
   // Todo À compléter
