@@ -16,8 +16,11 @@ export class ApiService {
       headers: {
         'Content-Type': 'application/json'
       },
+
+        // On envoie les champs attendus par le serveur : "name" et "difficulty"
       body: JSON.stringify({
-        // Todo compléter le body
+          name: pseudo,
+          difficulty: difficulty,
       })
     });
 
