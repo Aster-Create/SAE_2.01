@@ -1,6 +1,5 @@
 export class DOMManager {
 
-
   /**
    * Ajoute toutes les images d'une collection sur le gameBoard
    * @param {Image[]} images
@@ -24,5 +23,62 @@ export class DOMManager {
      </div>
      */
 
+    for(let image of images){
+        const newDivCard = createDiv("card");
+        gameBoard.append(newDivCard);
+
+        const newDivInner= createDiv("card-inner");
+        newDivCard.append(newDivInner);
+
+        const newDivFront = createDiv("card-front");
+        newDivInner.append(newDivFront);
+
+        newDivFront.append(createImg("./assets/images/mask1.jpg", "Hidden card"));
+
+        const newDivBack= createDiv("card-back hidden");
+        newDivInner.append(newDivBack);
+        newDivBack.append(createImg(`${image.url}`, `${image.name}`));
+    }
+
   }
+
+
+    /**
+     *
+     * @param {Image[]} images
+     * @param level
+     * @returns {*[]}
+     * @constructor
+     */
+  SelectImgByLevel(images, level){
+    const nbCartes = level == 1? 4 : (level == 2 ? 6 : 8);
+    const jeuDeCartes = images.slice(0,nbCartes);
+    // créé un tableau avec deux fois les cartes pour créer les paires
+    const paires = [...jeuDeCartes, ...jeuDeCartes];
+    return paires.sort(() => Math.random() - 0.5);
+  }
+}
+
+/**
+ * Créé un élément div et ajoute les classes souhaitées
+ * @param classes
+ * @returns {HTMLDivElement}
+ */
+function createDiv(classes){
+    const newDiv = document.createElement('div');
+    newDiv.className=classes;
+    return newDiv;
+}
+
+/**
+ * Créé un élément image et ajoute ses attribus
+ * @param src
+ * @param alt
+ * @returns {HTMLImageElement}
+ */
+function createImg(src,alt){
+    const newImg = document.createElement('img');
+    newImg.src=src;
+    newImg.alt=alt;
+    return newImg;
 }

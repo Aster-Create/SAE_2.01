@@ -1,6 +1,6 @@
 import {imageCollections} from './ImageCollection.js';
 import {ApiService} from './ApiService.js';
-
+import {DOMManager} from './DOMManager.js';
 
 export class Game {
   /**
@@ -34,9 +34,12 @@ export class Game {
       //récupère le formulaire et le plateau dans le DOM
       const setupForm = document.querySelector('.setup-form');
       const gameArea = document.querySelector('.game-area');
-      // cache le formulaire et affiche le plateau de jeu qui etais caché au départ
+      // cache le formulaire et affiche le plateau de jeu qui était caché au départ
       setupForm.classList.add('hidden');
       gameArea.classList.remove('hidden');
+      const DomManager= new DOMManager();
+      const jeuDImages=imageCollections[collection];
+      DomManager.createCards(DomManager.SelectImgByLevel(jeuDImages, difficulty));
   }
 
   // Todo À compléter

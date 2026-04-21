@@ -17,7 +17,6 @@ document.querySelector('.game-form').addEventListener('submit', async function (
     // Todo Spécifier les paramètres de createGame()
     const data = await ApiService.createGame(pseudo, difficulty);
     console.log('Success:', data, data.id);
-
     // Lance le jeu avec l'ID reçu, la difficulté et la collection choisie
     game.startGame(data.id, difficulty, collection);
   } catch (error) {
