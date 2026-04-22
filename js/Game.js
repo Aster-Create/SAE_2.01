@@ -7,13 +7,16 @@ export class Game {
    * @type {number} id identifiant de la partie en cours
    */
   #id;
-
+    /**
+     * @type {number} nbPairesRestantes nombre de paires restantes
+     */
+  #nbPairesRestantes;
   async endGame() {
     // Todo À compléter
 
 
-    const idARemplacer = 1234;
-    const nombreDePairesRestanteARemplacer = 5678;
+    const idARemplacer = this.#id;
+    const nombreDePairesRestanteARemplacer = this.#nbPairesRestantes;
 
     try {
       const result = await ApiService.updateGameResult(idARemplacer, nombreDePairesRestanteARemplacer);
@@ -43,51 +46,76 @@ export class Game {
       const jeuDImages=imageCollections[collection];
       DomManager.createCards(DomManager.SelectImgByLevel(jeuDImages, difficulty));
       const cartes = document.querySelectorAll('.card');
+      this.#nbPairesRestantes= cartes.length/2;
       let stop = false;
       let carte1;
       let carte2;
       cartes.forEach(card => {
           card.addEventListener('click', () => {
-              if (stop) return;
-              //Evite de pouvoir choisir deux fois la meme image d'affilee
-              if (card == carte1) return;
-              card.classList.add('flip');
-              const front = card.querySelector('.card-front');
-              const back = card.querySelector('.card-back');
-              back.classList.remove('hidden');
-              front.classList.add('hidden');
-              if (!carte1) {
-                  carte1 = card;
-                  return;
-              }
-              carte2 = card;
-              stop = true;
-              const backCarte1 = carte1.querySelector('.card-back');
-              const backCarte2 = carte2.querySelector('.card-back');
-              const backImg1 = backCarte1.querySelector('img');
-              const backImg2 = backCarte2.querySelector('img');
-              if (backImg1.getAttribute('alt') == backImg2.getAttribute('alt')) {
-                  carte1=null;
-                  carte2=null;
-                  stop = false;
-              }
-              else {
-                  setTimeout(() => {
-                      carte1.classList.remove('flip');
-                      carte1.querySelector('.card-front').classList.remove('hidden');
-                      carte1.querySelector('.card-back').classList.add('hidden');
-                      carte2.classList.remove('flip');
-                      carte2.querySelector('.card-front').classList.remove('hidden');
-                      carte2.querySelector('.card-back').classList.add('hidden');
-                      carte1=null;
-                      carte2=null;
-                      stop=false;
-                  }, 1000);
-              }
+            void this.clickOnCard(card);
           })
       })
   }
 
   // Todo À compléter
+    /**
+     * Gère le retournement des cartes.
+     * Si c'est la première cliquée, elle est enregistrée.
+     * Si c'est la seconde, elle est comparée à la première,
+     * @param card
+     */
+    async clickOnCard(card){
+        //Evite de choisir une autre image pendant la seconde d'attente pour la paire fausse.
+        if (this.stop) return;
+        //Evite de pouvoir choisir deux fois la meme image d'affilee
+        if (card === this.carte1) return;
+        card.classList.add('flip');
+        const front = card.querySelector('.card-front');
+        const back = card.querySelector('.card-back');
+        back.classList.remove('hidden');
+        front.classList.add('hidden');
+        if (!this.carte1) {
+            this.carte1 = card;
+            return;
+        }
+        this.carte2 = card;
+        this.stop = true;
+        const backCarte1 = this.carte1.querySelector('.card-back');
+        const backCarte2 = this.carte2.querySelector('.card-back');
+        const backImg1 = backCarte1.querySelector('img');
+        const backImg2 = backCarte2.querySelector('img');
+        if (backImg1.getAttribute('alt') === backImg2.getAttribute('alt')) {
+            this.#nbPairesRestantes -=1;
+            if(this.#nbPairesRestantes===0){
+                await this.endGame();
+            }
+            this.reset();
+        }
+        else {
+            setTimeout(() => {
+                this.mauvaisePioche();
+            }, 1000);
+        }
+    }
 
+    /**
+     * Retourne les deux cartes sélectionnées.
+     */
+    mauvaisePioche(){
+        [this.carte1, this.carte2].forEach(carte => {
+            carte.classList.remove('flip');
+            carte.querySelector('.card-front').classList.remove('hidden');
+            carte.querySelector('.card-back').classList.add('hidden');
+        })
+        this.reset();
+    }
+
+    /**
+     * Réinitialise les parametres des deux cartes.
+     */
+    reset(){
+        this.carte1=null;
+        this.carte2=null;
+        this.stop = false;
+    }
 }
