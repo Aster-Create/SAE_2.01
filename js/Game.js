@@ -11,8 +11,20 @@ export class Game {
      * @type {number} nbPairesRestantes nombre de paires restantes
      */
   #nbPairesRestantes;
+    /**
+     * Stocke l'identifiant de l'intervalle du chronomètre.
+     * @type {number}
+     */
+  #timer;
+    /**
+     * Nombre de secondes écoulées depuis le début de la partie.
+     * @type {number}
+     */
+  #secondes;
+
+
   async endGame() {
-    // Todo À compléter
+      this.stopTimer();
 
 
     const idARemplacer = this.#id;
@@ -35,27 +47,45 @@ export class Game {
    * @param collection
    */
   startGame(id, difficulty, collection) {
-    this.#id = id;
+      this.#id = id;
       //récupère le formulaire et le plateau dans le DOM
       const setupForm = document.querySelector('.setup-form');
       const gameArea = document.querySelector('.game-area');
       // cache le formulaire et affiche le plateau de jeu qui était caché au départ
       setupForm.classList.add('hidden');
       gameArea.classList.remove('hidden');
-      const DomManager= new DOMManager();
-      const jeuDImages=imageCollections[collection];
+      const DomManager = new DOMManager();
+      const jeuDImages = imageCollections[collection];
       DomManager.createCards(DomManager.SelectImgByLevel(jeuDImages, difficulty));
       const cartes = document.querySelectorAll('.card');
-      this.#nbPairesRestantes= cartes.length/2;
+      this.#nbPairesRestantes = cartes.length / 2;
       let stop = false;
       let carte1;
       let carte2;
       cartes.forEach(card => {
           card.addEventListener('click', () => {
-            void this.clickOnCard(card);
+              void this.clickOnCard(card);
           })
       })
+      // lance le chronomètre dès que la partie commence
+      this.startTimer();
   }
+    startTimer() {
+        this.#secondes = 0;
+        const timerElement = document.getElementById('timer');
+
+        this.#timer = setInterval(() => {
+            this.#secondes++;
+
+            const minutes = Math.floor(this.#secondes / 60);
+            const secondes = this.#secondes % 60;
+
+            timerElement.textContent = `${String(minutes).padStart(2, '0')}:${String(secondes).padStart(2, '0')}`;
+        }, 1000);
+    }
+    stopTimer() {
+        clearInterval(this.#timer);
+    }
 
   // Todo À compléter
     /**
