@@ -67,6 +67,15 @@ export class Game {
               void this.clickOnCard(card);
           })
       })
+
+      // bouton abandon
+      document.getElementById('give-up-btn').addEventListener('click', async () => {
+          const button = document.getElementById('give-up-btn');
+          button.disabled = true;
+          await this.endGame();
+          alert("Partie abandonnée");
+      });
+
       // lance le chronomètre dès que la partie commence
       this.startTimer();
   }
