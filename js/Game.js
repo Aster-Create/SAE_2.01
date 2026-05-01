@@ -1,6 +1,7 @@
 import {imageCollections} from './ImageCollection.js';
 import {ApiService} from './ApiService.js';
 import {DOMManager} from './DOMManager.js';
+import {GetImgPerso, nbImagesParDifficulte, imagesPerso} from "./ImportImages.js";
 
 export class Game {
   /**
@@ -55,7 +56,13 @@ export class Game {
       setupForm.classList.add('hidden');
       gameArea.classList.remove('hidden');
       const DomManager = new DOMManager();
-      const jeuDImages = imageCollections[collection];
+      let jeuDImages;
+      if (collection === "perso") {
+          const files = document.getElementById("images-persos").files;
+          jeuDImages = GetImgPerso([...imagesPerso], nbImagesParDifficulte(parseInt(difficulty)))
+      } else {
+          jeuDImages = imageCollections[collection];
+      }
       DomManager.createCards(DomManager.SelectImgByLevel(jeuDImages, difficulty));
       const cartes = document.querySelectorAll('.card');
       this.#nbPairesRestantes = cartes.length / 2;

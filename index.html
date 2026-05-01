@@ -6,6 +6,7 @@
   <title>Jeu de Memory</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/app.js" type="module"></script>
+    <script src="js/ImportImages.js" type="module"></script>
 </head>
 <body>
 <header><h1>Jeu de Memory</h1></header>
@@ -32,13 +33,18 @@
                 <option value="animals">Animaux</option>
                 <option value="fruits">Fruits</option>
                 <option value="cars">Voitures</option>
+                <option value="perso">Personnalisé</option>
             </select>
         </div>
-
+        <div id="import-img" style="display:none">
+            <label>Importez vos images</label>
+            <input type="file" id="images-persos" accept="image/*" multiple>
+        </div>
         <button type="submit">Démarrer la partie</button>
 
     </form>
 </div>
+
 
 <div class="game-area hidden">
   <div class="game-area-header">

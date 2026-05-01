@@ -1,6 +1,8 @@
 import {DOMManager} from './DOMManager.js';
 import {Game} from './Game.js';
 import {ApiService} from './ApiService.js';
+// pour vérifier si le nombre de cartes requis est respecté
+import { imagesPerso, nbImagesParDifficulte } from './ImportImages.js';
 
 const domManager = new DOMManager();
 const game = new Game();
@@ -12,6 +14,15 @@ document.querySelector('.game-form').addEventListener('submit', async function (
     const pseudo = document.getElementById('pseudo').value;
     const difficulty = document.getElementById('difficulty').value;
     const collection = document.getElementById('collection').value;
+
+    if (collection == "perso") {
+        const paires = nbImagesParDifficulte(parseInt(difficulty));
+
+        if (imagesPerso.length < paires) {
+            alert(`Il faut au moins ${paires} images pour ce niveau de difficulté`);
+            return;
+        }
+    }
 
   try {
     // Todo Spécifier les paramètres de createGame()
