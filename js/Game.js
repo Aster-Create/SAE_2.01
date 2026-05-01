@@ -69,8 +69,8 @@ export class Game {
       })
 
       // bouton abandon
-      document.getElementById('give-up-btn').addEventListener('click', async () => {
-          const button = document.getElementById('give-up-btn');
+      document.getElementById('abandon').addEventListener('click', async () => {
+          const button = document.getElementById('abandon');
           button.disabled = true;
           await this.endGame();
           alert("Partie abandonnée");
