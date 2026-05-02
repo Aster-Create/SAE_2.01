@@ -7,4 +7,4 @@ Mariem Taouai /
 Aleyna Edem /
 
 Fonctionnalités supplémentaires:
--import de ses propres images comme cartes
+-import de ses propres images comme cartes.=> dans le formulaire, un dépôt apparait lorsque le joueur choisi la collection "personnalisé". il peut y importer ses propres images pour jouer avec. Le nombre d'images nécessaires est toujours défini par le niveau de jeu.
