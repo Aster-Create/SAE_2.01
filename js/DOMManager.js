@@ -1,3 +1,4 @@
+import {nbImagesParDifficulte} from './ImportImages.js'
 export class DOMManager {
 
   /**
@@ -7,7 +8,6 @@ export class DOMManager {
   createCards(images) {
     const gameBoard = document.querySelector('.game-board');
 
-    // Todo À Compléter
 
     /**
      * Voici un exemple de contenu de card permettant de contenir une partie masqué
@@ -51,7 +51,7 @@ export class DOMManager {
      * @constructor
      */
   SelectImgByLevel(images, level){
-    const nbCartes = level == 1? 4 : (level == 2 ? 6 : 8);
+    const nbCartes = nbImagesParDifficulte(parseInt(level));
     const jeuDeCartes = images.slice(0,nbCartes);
     // créé un tableau avec deux fois les cartes pour créer les paires
     const paires = [...jeuDeCartes, ...jeuDeCartes];

@@ -103,7 +103,6 @@ export class Game {
         clearInterval(this.#timer);
     }
 
-  // Todo À compléter
     /**
      * Gère le retournement des cartes.
      * Si c'est la première cliquée, elle est enregistrée.
