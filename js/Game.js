@@ -22,7 +22,11 @@ export class Game {
      * @type {number}
      */
   #secondes;
-
+/**
+ * Indique si le chronomètre est en pause.
+ * @type {boolean}
+ */
+#paused = false;
 
   async endGame() {
       this.stopTimer();
@@ -83,14 +87,22 @@ export class Game {
           alert("Partie abandonnée");
       });
 
+
+   // bouton pause chrono
+      document.getElementById('pause-timer').addEventListener('click', () => {
+          this.togglePause();
+      });
+    
       // lance le chronomètre dès que la partie commence
       this.startTimer();
   }
     startTimer() {
         this.#secondes = 0;
+        this.#paused = false;
         const timerElement = document.getElementById('timer');
 
         this.#timer = setInterval(() => {
+            if (this.#paused) return;
             this.#secondes++;
 
             const minutes = Math.floor(this.#secondes / 60);
@@ -102,7 +114,13 @@ export class Game {
     stopTimer() {
         clearInterval(this.#timer);
     }
-
+  
+    togglePause() {
+    this.#paused = !this.#paused;
+    const btn = document.getElementById('pause-timer');
+    btn.textContent = this.#paused ? '▶ Reprendre' : '⏸ Pause';
+}
+  
     /**
      * Gère le retournement des cartes.
      * Si c'est la première cliquée, elle est enregistrée.
