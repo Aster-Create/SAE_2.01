@@ -130,6 +130,8 @@ export class Game {
     async clickOnCard(card){
         //Evite de choisir une autre image pendant la seconde d'attente pour la paire fausse.
         if (this.stop) return;
+        //Evite de jouer pendant la pause
+        if (this.#paused) return;
         //Evite de pouvoir choisir deux fois la meme image d'affilee
         if (card === this.carte1) return;
         card.classList.add('flip');
