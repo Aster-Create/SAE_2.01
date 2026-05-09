@@ -60,9 +60,10 @@ export class Game {
       setupForm.classList.add('hidden');
       gameArea.classList.remove('hidden');
       const DomManager = new DOMManager();
+      //Récupère le jeu de cartes
       let jeuDImages;
       if (collection === "perso") {
-          const files = document.getElementById("images-persos").files;
+          const files = document.querySelector("#images-persos").files;
           jeuDImages = GetImgPerso([...imagesPerso], nbImagesParDifficulte(parseInt(difficulty)))
       } else {
           jeuDImages = imageCollections[collection];
@@ -88,13 +89,27 @@ export class Game {
       });
 
 
-   // bouton pause chrono
+      // bouton pause chrono
       document.getElementById('pause-timer').addEventListener('click', () => {
           this.togglePause();
       });
     
       // lance le chronomètre dès que la partie commence
       this.startTimer();
+
+      // cache les cartes déouvertes si on clique sur 'trier'
+      document.querySelector('#trier').addEventListener('click', ()=>{
+          //ne fait rien si le jeu est stoppé pour l'animation de la 2e carte
+          if (stop){return;}
+
+          cartes.forEach((carte) =>{
+              if (carte != this.carte1 && carte.classList.contains('flip')){
+                    carte.classList.add('hidden');
+              }
+          })
+      })
+
+
   }
     startTimer() {
         this.#secondes = 0;
