@@ -1,12 +1,27 @@
-# SAE_2.01
-SAE Javascript
-GROUPE 105
-Lucie Gremillet(Aster-create) /
-Djazia Salhi /
-Mariem Taouai /
-Aleyna Edem /
+# SAE 2.01 — SAE
+**Groupe 105**
 
-Fonctionnalités supplémentaires:
--import de ses propres images comme cartes.=> dans le formulaire, un dépôt apparait lorsque le joueur choisi la collection "personnalisé". il peut y importer ses propres images pour jouer avec. Le nombre d'images nécessaires est toujours défini par le niveau de jeu.
--Pause du chronomètre => pendant une partie, le joueur peut mettre le chronomètre en pause en cliquant sur le bouton "Pause", puis le reprendre en cliquant sur "Reprendre".
--Bouton Trier => retire du plateau les paires découvertes lorsque le bouton est cliqué
+---
+
+## Membres du groupe
+
+- Lucie Gremillet (Aster-create)
+- Djazia Salhi
+- Mariem Taouai
+- Aleyna Edem
+
+---
+
+## Fonctionnalités supplémentaires
+
+### Import d'images personnalisées
+Quand le joueur choisit la collection "Personnalisé" dans le formulaire, un champ apparaît pour importer ses propres images depuis son ordinateur. Le nombre d'images dont il a besoin dépend du niveau de difficulté choisi.
+
+### Pause du chronomètre
+Pendant une partie, le joueur peut mettre le chronomètre en pause en cliquant sur le bouton "Pause". Il peut ensuite reprendre la partie en cliquant sur "Reprendre".
+
+### Bouton Trier
+Quand le joueur clique sur ce bouton, les paires qu'il a déjà trouvées disparaissent du plateau pour que ce soit plus lisible.
+
+### Écran de fin de partie 
+A la fin de la partie, un écran s'affiche pour indiquer au joueur s'il a gagné ou s'il a abandonné. Un GIF s'affiche aussi selon le résultat. Le joueur peut ensuite cliquer sur "Rejouer" pour relancer une nouvelle partie.

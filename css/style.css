@@ -284,3 +284,47 @@ header h1 {
     background-color: oklch(0.385 0.047 140.365);
 }
 
+/* ── Ecran de fin de partie ── */
+#ecran-fin {
+    margin-top: 3rem;
+    padding: 2rem;
+    background-color: var(--color-bg-panel);
+    border-radius: 0.5rem;
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+#fin-titre {
+    font-size: 1.8rem;
+    color: var(--color-text-heading);
+    margin-bottom: 1rem;
+}
+
+#fin-temps {
+    font-size: 1.1rem;
+    color: var(--color-text-label);
+    margin-bottom: 1.5rem;
+}
+
+#bouton-rejouer {
+    padding: 0.5rem 1.5rem;
+    background-color: var(--color-btn-primary);
+    color: var(--color-text-white);
+    border: none;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#bouton-rejouer:hover {
+    background-color: var(--color-btn-primary-hover);
+}
+
+#fin-gif {
+    width: 200px;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+

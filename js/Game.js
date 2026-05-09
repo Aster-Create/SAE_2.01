@@ -1,7 +1,7 @@
 import {imageCollections} from './ImageCollection.js';
 import {ApiService} from './ApiService.js';
 import {DOMManager} from './DOMManager.js';
-import {GetImgPerso, nbImagesParDifficulte, imagesPerso} from "./ImportImages.js";
+import {GetImgPerso, imagesPerso, nbImagesParDifficulte} from "./ImportImages.js";
 
 export class Game {
   /**
@@ -28,6 +28,12 @@ export class Game {
  */
 #paused = false;
 
+    /**
+     * Indique si le joueur a gagné.
+     * @type {boolean}
+     */
+    #gagne = false;
+
   async endGame() {
       this.stopTimer();
 
@@ -43,6 +49,12 @@ export class Game {
       alert(error.message || 'Erreur lors de la fin de la partie');
     }
 
+      const temps = document.getElementById('timer').textContent;
+
+      //appelle la méthode afficherEcranFin du DOMManager
+      const domManager = new DOMManager();
+      domManager.afficherEcranFin(this.#gagne, temps);
+
   }
 
   /**
@@ -53,6 +65,7 @@ export class Game {
    */
   startGame(id, difficulty, collection) {
       this.#id = id;
+      this.#gagne = false;
       //récupère le formulaire et le plateau dans le DOM
       const setupForm = document.querySelector('.setup-form');
       const gameArea = document.querySelector('.game-area');
@@ -85,7 +98,6 @@ export class Game {
           const button = document.getElementById('abandon');
           button.disabled = true;
           await this.endGame();
-          alert("Partie abandonnée");
       });
 
 
@@ -100,7 +112,9 @@ export class Game {
       // cache les cartes déouvertes si on clique sur 'trier'
       document.querySelector('#trier').addEventListener('click', ()=>{
           //ne fait rien si le jeu est stoppé pour l'animation de la 2e carte
-          if (stop){return;}
+          if (this.stop) {
+              return;
+          }
 
           cartes.forEach((carte) =>{
               if (carte != this.carte1 && carte.classList.contains('flip')){
@@ -108,8 +122,6 @@ export class Game {
               }
           })
       })
-
-
   }
     startTimer() {
         this.#secondes = 0;
@@ -167,6 +179,7 @@ export class Game {
         if (backImg1.getAttribute('alt') === backImg2.getAttribute('alt')) {
             this.#nbPairesRestantes -=1;
             if(this.#nbPairesRestantes===0){
+                this.#gagne = true;
                 await this.endGame();
             }
             this.reset();
