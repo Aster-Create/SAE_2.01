@@ -164,6 +164,7 @@ export class Game {
         card.classList.add('flip');
         const front = card.querySelector('.card-front');
         const back = card.querySelector('.card-back');
+        if (front.classList.contains('hidden')) return;
         back.classList.remove('hidden');
         front.classList.add('hidden');
         if (!this.carte1) {
