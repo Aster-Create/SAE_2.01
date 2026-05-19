@@ -168,6 +168,17 @@ export class Game {
     btn.textContent = this.#paused ? '▶ Reprendre' : '⏸ Pause';
 }
   
+  previewCards(difficulty) {
+    const cartes = document.querySelectorAll('.card');
+    const secondes = parseInt(difficulty);
+
+    cartes.forEach(card => card.classList.add('flip'));
+
+    setTimeout(() => {
+        cartes.forEach(card => card.classList.remove('flip'));
+        this.startTimer();
+    }, secondes * 1000);
+}
     /**
      * Gère le retournement des cartes.
      * Si c'est la première cliquée, elle est enregistrée.
