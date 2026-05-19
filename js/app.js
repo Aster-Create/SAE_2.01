@@ -14,6 +14,7 @@ document.querySelector('.game-form').addEventListener('submit', async function (
     const pseudo = document.getElementById('pseudo').value;
     const difficulty = document.getElementById('difficulty').value;
     const collection = document.getElementById('collection').value;
+    const mode = document.getElementById('mode').value;
 
     if (collection == "perso") {
         const paires = nbImagesParDifficulte(parseInt(difficulty));
@@ -29,7 +30,7 @@ document.querySelector('.game-form').addEventListener('submit', async function (
     const data = await ApiService.createGame(pseudo, difficulty);
     console.log('Success:', data, data.id);
     // Lance le jeu avec l'ID reçu, la difficulté et la collection choisie
-    game.startGame(data.id, difficulty, collection);
+    game.startGame(data.id, difficulty, collection, mode);
   } catch (error) {
     console.error('Error:', error);
     alert(error.message || 'Erreur lors de la création de la partie');

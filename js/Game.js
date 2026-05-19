@@ -34,6 +34,12 @@ export class Game {
      */
     #gagne = false;
 
+    #tempsMax;
+
+    #coupsMax;
+
+    #mode;
+
   async endGame() {
       this.stopTimer();
 
@@ -62,10 +68,20 @@ export class Game {
    * @param {number} id - The game ID.
    * @param difficulty
    * @param collection
+   * @param mode
    */
-  startGame(id, difficulty, collection) {
+  startGame(id, difficulty, collection, mode) {
       this.#id = id;
       this.#gagne = false;
+      this.#mode = parseInt(mode);
+      let coups;
+      if (parseInt(mode)==2) {
+          this.tempsMax= nbImagesParDifficulte(parseInt(difficulty))*8;
+      }
+      if (parseInt(mode)==3) {
+          this.#coupsMax=nbImagesParDifficulte(parseInt(difficulty))*4;
+          this.coups = 1;
+      }
       //récupère le formulaire et le plateau dans le DOM
       const setupForm = document.querySelector('.setup-form');
       const gameArea = document.querySelector('.game-area');
@@ -89,7 +105,7 @@ export class Game {
       let carte2;
       cartes.forEach(card => {
           card.addEventListener('click', () => {
-              void this.clickOnCard(card);
+              void this.clickOnCard(card, this.coups);
           })
       })
 
@@ -108,6 +124,7 @@ export class Game {
     
       // lance le chronomètre dès que la partie commence
       this.startTimer();
+
 
       // cache les cartes déouvertes si on clique sur 'trier'
       document.querySelector('#trier').addEventListener('click', ()=>{
@@ -131,7 +148,10 @@ export class Game {
         this.#timer = setInterval(() => {
             if (this.#paused) return;
             this.#secondes++;
-
+            if (this.#secondes==this.tempsMax && this.#mode==2){
+                this.#gagne= false;
+                this.endGame();
+            }
             const minutes = Math.floor(this.#secondes / 60);
             const secondes = this.#secondes % 60;
 
@@ -154,13 +174,14 @@ export class Game {
      * Si c'est la seconde, elle est comparée à la première,
      * @param card
      */
-    async clickOnCard(card){
+    async clickOnCard(card, coups){
         //Evite de choisir une autre image pendant la seconde d'attente pour la paire fausse.
         if (this.stop) return;
         //Evite de jouer pendant la pause
         if (this.#paused) return;
         //Evite de pouvoir choisir deux fois la meme image d'affilee
         if (card === this.carte1) return;
+        this.coups+=1;
         card.classList.add('flip');
         const front = card.querySelector('.card-front');
         const back = card.querySelector('.card-back');
@@ -169,6 +190,10 @@ export class Game {
         front.classList.add('hidden');
         if (!this.carte1) {
             this.carte1 = card;
+            if (this.#coupsMax==coups && this.#mode==3) {
+                this.gagne=false;
+                await this.endGame();
+            }
             return;
         }
         this.carte2 = card;
@@ -177,6 +202,7 @@ export class Game {
         const backCarte2 = this.carte2.querySelector('.card-back');
         const backImg1 = backCarte1.querySelector('img');
         const backImg2 = backCarte2.querySelector('img');
+
         if (backImg1.getAttribute('alt') === backImg2.getAttribute('alt')) {
             this.#nbPairesRestantes -=1;
             if(this.#nbPairesRestantes===0){
@@ -187,9 +213,14 @@ export class Game {
         }
         else {
             setTimeout(() => {
+                if (this.#coupsMax==coups && this.#mode==3) {
+                    this.gagne=false;
+                    this.endGame();
+                }
                 this.mauvaisePioche();
             }, 1000);
         }
+
     }
 
     /**
