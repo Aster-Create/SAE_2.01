@@ -91,5 +91,17 @@ difficulte.addEventListener("change", () => {
 });
 
 function suppImgDoubles(images){
-    return [...new Set(images)];
+    let imagesImport = [...new Set(images)];
+    imagesImport.sort((a,b) => a.lastModified - b.lastModified);
+    let taille=imagesImport.length;
+    for(let i=0; i<taille; ++i ){
+        for (let j=0 ; j<taille; ++j) {
+            if (parseInt(imagesImport[j].lastModified) == parseInt(imagesImport[i].lastModified) && i!=j) {
+                imagesImport.splice(i, 1);
+                --j;
+                --taille;
+            }
+        }
+    }
+    return [...new Set(imagesImport)];
 }
