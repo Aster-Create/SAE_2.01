@@ -9,7 +9,16 @@
   <script src="js/ImportImages.js" type="module"></script>
 </head>
 <body>
-<header><h1>Jeu de Memory</h1></header>
+<header>
+    <h1>Jeu de Memory</h1>
+    <div id="theme-toggle">
+        <span id="theme-label">☀️</span>
+        <label class="switch">
+            <input type="checkbox" id="theme-checkbox">
+            <span class="slider"></span>
+        </label>
+    </div>
+</header>
 
 <div class="setup-form">
   <h2>Démarrer une nouvelle partie</h2>
@@ -69,6 +78,16 @@
     <img id="fin-gif" src="" alt="gif fin de partie">
     <p id="fin-temps">Temps : 00:00</p>
     <button id="bouton-rejouer" type="button">Rejouer</button>
+</div>
+
+<div id="popup-abandon" class="hidden">
+    <div id="popup-contenu">
+        <p>Tu es sûr de vouloir abandonner ?</p>
+        <div id="popup-boutons">
+            <button id="popup-oui" type="button">Oui</button>
+            <button id="popup-non" type="button">Non</button>
+        </div>
+    </div>
 </div>
 </body>
 </html>

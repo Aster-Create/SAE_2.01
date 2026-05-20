@@ -36,3 +36,51 @@ document.querySelector('.game-form').addEventListener('submit', async function (
     alert(error.message || 'Erreur lors de la création de la partie');
   }
 });
+
+// bouton thème jour/nuit
+if (localStorage.getItem('theme') === 'clair') {
+    document.body.classList.add('clair');
+    document.getElementById('theme-checkbox').checked = true;
+    document.getElementById('theme-label').textContent = "🌙";
+}
+
+// toggle thème jour/nuit
+document.getElementById('theme-checkbox').addEventListener('change', () => {
+    const body = document.body;
+    const checkbox = document.getElementById('theme-checkbox');
+    const label = document.getElementById('theme-label');
+
+    if (checkbox.checked) {
+        body.classList.add('clair');
+        label.textContent = "🌙";
+        localStorage.setItem('theme', 'clair');
+    } else {
+        body.classList.remove('clair');
+        label.textContent = "☀️";
+        localStorage.setItem('theme', 'sombre');
+    }
+});
+
+//  récupère le thème sauvegardé au chargement de la page
+if (localStorage.getItem('theme') === 'clair') {
+    document.body.classList.add('clair');
+    document.getElementById('theme-checkbox').checked = true;
+    document.getElementById('theme-label').textContent = "🌙";
+}
+
+// toggle thème jour/nuit
+document.getElementById('theme-checkbox').addEventListener('change', () => {
+    const body = document.body;
+    const checkbox = document.getElementById('theme-checkbox');
+    const label = document.getElementById('theme-label');
+
+    if (checkbox.checked) {
+        body.classList.add('clair');
+        label.textContent = "🌙";
+        localStorage.setItem('theme', 'clair');
+    } else {
+        body.classList.remove('clair');
+        label.textContent = "☀️";
+        localStorage.setItem('theme', 'sombre');
+    }
+});

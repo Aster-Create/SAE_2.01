@@ -328,3 +328,139 @@ header h1 {
     margin-bottom: 1rem;
 }
 
+/* ── Thème jour/nuit ── */
+body.clair {
+    --color-bg-page: #f5f5f5;
+    --color-bg-panel: #ffffff;
+    --color-bg-input: #e8e8e8;
+    --color-bg-card-front: #d0d0d0;
+    --color-border-input: #cccccc;
+    --color-border-card: #bbbbbb;
+    --color-text-heading: #111111;
+    --color-text-label: #333333;
+    --color-text-input: #111111;
+    background-color: var(--color-bg-page);
+    color: #111111;
+}
+
+#theme-toggle {
+    position: absolute;
+    right: 1.5rem;
+    top: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#theme-label {
+    font-size: 0.85rem;
+    color: var(--color-text-white);
+}
+
+body.clair #theme-label {
+    color: #111111;
+}
+
+.switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background-color: #555;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+    background-color: var(--color-btn-primary);
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(20px);
+}
+
+/* ── Popup confirmation abandon ── */
+#popup-abandon {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+#popup-contenu {
+    background-color: var(--color-bg-panel);
+    border-radius: 0.5rem;
+    padding: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+#popup-contenu p {
+    color: var(--color-text-heading);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+#popup-boutons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+#popup-oui {
+    padding: 0.5rem 1.2rem;
+    background-color: var(--color-btn-danger);
+    color: var(--color-text-white);
+    border: none;
+    border-radius: 0.375rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#popup-oui:hover {
+    background-color: var(--color-btn-danger-hover);
+}
+
+#popup-non {
+    padding: 0.5rem 1.2rem;
+    background-color: var(--color-btn-primary);
+    color: var(--color-text-white);
+    border: none;
+    border-radius: 0.375rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#popup-non:hover {
+    background-color: var(--color-btn-primary-hover);
+}

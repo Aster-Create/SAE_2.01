@@ -110,11 +110,24 @@ export class Game {
       })
 
       // bouton abandon
-      document.getElementById('abandon').addEventListener('click', async () => {
-          const button = document.getElementById('abandon');
-          button.disabled = true;
-          await this.endGame();
+      document.getElementById('abandon').addEventListener('click', () => {
+          document.getElementById('popup-abandon').classList.remove('hidden');
+
+          // si le joueur clique sur "Oui"
+          document.getElementById('popup-oui').addEventListener('click', async () => {
+              document.getElementById('popup-abandon').classList.add('hidden');
+              const button = document.getElementById('abandon');
+              button.disabled = true;
+              await this.endGame();
+          });
+
+          // si le joueur clique sur "Non"
+          document.getElementById('popup-non').addEventListener('click', () => {
+              document.getElementById('popup-abandon').classList.add('hidden');
+          });
       });
+
+
 
 
       // bouton pause chrono

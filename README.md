@@ -27,4 +27,10 @@ Quand le joueur clique sur ce bouton, les paires qu'il a déjà trouvées dispar
 A la fin de la partie, un écran s'affiche pour indiquer au joueur s'il a gagné ou s'il a abandonné. Un GIF s'affiche aussi selon le résultat. Le joueur peut ensuite cliquer sur "Rejouer" pour relancer une nouvelle partie.
 
 ### Choisir son mode de jeu
-Le joueur a le choix entre 3 modes de jeu: normal (sans containtes), limite de temps (4s par carte) ou limite de coups (2x le nombre de cartes). Le jeu est perdu si je joueur n'arrive pas à gagner avant d'atteindre les contraintes
+Le joueur a le choix entre 3 modes de jeu: normal (sans containtes), limite de temps (4s par carte) ou limite de coups (2x le nombre de cartes). Le jeu est perdu si le joueur n'arrive pas à gagner avant d'atteindre les contraintes
+
+### Thème jour/nuit
+Le joueur peut basculer entre un thème sombre et un thème clair en cliquant sur le switch en haut à droite de la page.
+
+### Confirmation avant abandon
+Quand le joueur clique sur "Abandonner", une popup (fenêtre de confirmation) s'affiche pour lui demander de confirmer avant de quitter la partie.
