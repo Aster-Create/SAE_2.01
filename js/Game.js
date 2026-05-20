@@ -39,7 +39,7 @@ export class Game {
     #coupsMax;
 
     #mode;
-
+    #abandon;
   async endGame() {
       this.stopTimer();
 
@@ -59,7 +59,7 @@ export class Game {
 
       //appelle la méthode afficherEcranFin du DOMManager
       const domManager = new DOMManager();
-      domManager.afficherEcranFin(this.#gagne, temps);
+      domManager.afficherEcranFin(this.#gagne, this.#abandon,  temps);
 
   }
 
@@ -73,6 +73,7 @@ export class Game {
   startGame(id, difficulty, collection, mode) {
       this.#id = id;
       this.#gagne = false;
+      this.#abandon = false;
       this.#mode = parseInt(mode);
       let coups;
       if (parseInt(mode)==2) {
@@ -118,6 +119,7 @@ export class Game {
               document.getElementById('popup-abandon').classList.add('hidden');
               const button = document.getElementById('abandon');
               button.disabled = true;
+              this.#abandon=true;
               await this.endGame();
           });
 

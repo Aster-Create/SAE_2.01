@@ -59,7 +59,7 @@ export class DOMManager {
     }
 
 
-    afficherEcranFin(gagne, temps) {
+    afficherEcranFin(gagne, abandon, temps) {
         // on cache le plateau de jeu
         const gameArea = document.querySelector('.game-area');
         gameArea.classList.add('hidden');
@@ -77,8 +77,11 @@ export class DOMManager {
         const titre = document.getElementById('fin-titre');
         if (gagne == true) {
             titre.textContent = "Vous avez gagné !";
-        } else {
+        } else if (abandon== true){
             titre.textContent = "Partie abandonnée";
+        }
+        else {
+            titre.textContent = "Partie perdue !";
         }
 
         // on affiche le temps
