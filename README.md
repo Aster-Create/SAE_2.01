@@ -34,3 +34,6 @@ Le joueur peut basculer entre un thème sombre et un thème clair en cliquant su
 
 ### Confirmation avant abandon
 Quand le joueur clique sur "Abandonner", une popup (fenêtre de confirmation) s'affiche pour lui demander de confirmer avant de quitter la partie.
+
+### Sons du jeu
+Pendant une partie des sons sont joués selon les actions du joueur. Un son retentit à chaque clic sur une carte quand il trouve une paire ou quand il se trompe. A la fin de la partie une mélodie de victoire est jouée s'il a gagné ou un son de game over s'il a abandonné.
