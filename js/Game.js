@@ -2,7 +2,7 @@ import {imageCollections} from './ImageCollection.js';
 import {ApiService} from './ApiService.js';
 import {DOMManager} from './DOMManager.js';
 import {GetImgPerso, imagesPerso, nbImagesParDifficulte} from "./ImportImages.js";
-
+import {sonClic, sonPaireTrouvee, sonMauvaisePioche, sonVictoire, sonAbandon} from "./Sons.js";
 export class Game {
   /**
    * @type {number} id identifiant de la partie en cours
@@ -120,6 +120,7 @@ export class Game {
               const button = document.getElementById('abandon');
               button.disabled = true;
               this.#abandon=true;
+              sonAbandon();
               await this.endGame();
           });
 
@@ -198,6 +199,7 @@ export class Game {
         //Evite de pouvoir choisir deux fois la meme image d'affilee
         if (card === this.carte1) return;
         this.coups+=1;
+        sonClic();
         card.classList.add('flip');
         const front = card.querySelector('.card-front');
         const back = card.querySelector('.card-back');
@@ -221,13 +223,16 @@ export class Game {
 
         if (backImg1.getAttribute('alt') === backImg2.getAttribute('alt')) {
             this.#nbPairesRestantes -=1;
+            sonPaireTrouvee();
             if(this.#nbPairesRestantes===0){
                 this.#gagne = true;
+                sonVictoire();
                 await this.endGame();
             }
             this.reset();
         }
         else {
+            sonMauvaisePioche();
             setTimeout(() => {
                 if (this.#coupsMax==coups && this.#mode==3) {
                     this.gagne=false;
