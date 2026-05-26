@@ -76,10 +76,10 @@ export class Game {
       this.#abandon = false;
       this.#mode = parseInt(mode);
       let coups;
-      if (parseInt(mode)==2) {
+      if (this.#mode==2) {
           this.tempsMax= nbImagesParDifficulte(parseInt(difficulty))*8;
       }
-      if (parseInt(mode)==3) {
+      if (this.#mode==3) {
           this.#coupsMax=nbImagesParDifficulte(parseInt(difficulty))*4;
           this.coups = 1;
       }
@@ -152,6 +152,7 @@ export class Game {
           cartes.forEach((carte) =>{
               if (carte != this.carte1 && carte.classList.contains('flip')){
                     carte.classList.add('hidden');
+                    carte.classList.add('trie');
               }
           })
       })
@@ -224,10 +225,17 @@ export class Game {
         if (backImg1.getAttribute('alt') === backImg2.getAttribute('alt')) {
             this.#nbPairesRestantes -=1;
             sonPaireTrouvee();
+            this.carte1.classList.add('decouvert');
+            this.carte2.classList.add('decouvert');
             if(this.#nbPairesRestantes===0){
                 this.#gagne = true;
                 sonVictoire();
                 await this.endGame();
+            }
+            if (this.#mode==4){
+                setTimeout(() => {
+                    this.sabotage();
+                }, 1000)
             }
             this.reset();
         }
@@ -239,6 +247,9 @@ export class Game {
                     this.endGame();
                 }
                 this.mauvaisePioche();
+                if (this.#mode==4){
+                    this.sabotage();
+                }
             }, 1000);
         }
 
@@ -263,5 +274,20 @@ export class Game {
         this.carte1=null;
         this.carte2=null;
         this.stop = false;
+    }
+
+    sabotage (){
+        const cartes = document.querySelectorAll('.card');
+        let random1;
+        do {
+            random1 = Math.floor(Math.random() * cartes.length);
+        }while(cartes[random1].classList.contains('trie') || cartes[random1].classList.contains('decouvert'))
+        const board = document.querySelector('.game-board')
+        let random2;
+        do{
+            random2 = Math.floor(Math.random()*cartes.length);
+        }while (random2==random1 || cartes[random2].classList.contains('trie') || cartes[random2].classList.contains('decouvert'));
+        const carteRandom1 = cartes[random1];
+        cartes[random2].after(carteRandom1);
     }
 }
