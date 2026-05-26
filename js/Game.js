@@ -232,7 +232,7 @@ export class Game {
                 sonVictoire();
                 await this.endGame();
             }
-            if (this.#mode==4){
+            else if (this.#mode==4){
                 setTimeout(() => {
                     this.sabotage();
                 }, 1000)
