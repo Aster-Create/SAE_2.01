@@ -37,3 +37,6 @@ Quand le joueur clique sur "Abandonner", une popup (fenêtre de confirmation) s'
 
 ### Sons du jeu
 Pendant une partie des sons sont joués selon les actions du joueur. Un son retentit à chaque clic sur une carte quand il trouve une paire ou quand il se trompe. A la fin de la partie une mélodie de victoire est jouée s'il a gagné ou un son de game over s'il a abandonné.
+
+### Mode sabotage
+une carte aléatoire est déplacée sur le plateau à chaque paire retournée, qu'elle soit bonne ou fausse.
